@@ -1,0 +1,138 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+<head>
+    <title>Add Application | JobTrackr</title>
+</head>
+
+<body style="margin:0;background:#f4f6f9;font-family:Segoe UI;">
+
+<!-- NAVBAR -->
+<div th:replace="~{fragments/navbar :: navbar}"></div>
+
+<div style="padding:50px 80px;display:flex;justify-content:center;">
+
+    <div style="background:white;width:900px;padding:35px;
+                border-radius:14px;
+                box-shadow:0 6px 18px rgba(0,0,0,0.08);">
+
+        <h2 style="margin-bottom:25px;">
+            <span th:if="${application.id == null}">Add Application</span>
+            <span th:if="${application.id != null}">Edit Application</span>
+        </h2>
+
+        <form th:action="@{/save}" th:object="${application}" method="post">
+
+            <input type="hidden" th:field="*{id}"/>
+
+            <div style="display:grid;grid-template-columns:1fr 1fr;gap:25px;">
+
+                <!-- LEFT COLUMN -->
+
+                <div>
+                    <label>Company Name</label>
+                    <input type="text" th:field="*{companyName}" required
+                           style="width:100%;padding:10px;border-radius:6px;border:1px solid #ccc;">
+                </div>
+
+                <div>
+                    <label>Role</label>
+                    <input type="text" th:field="*{role}" required
+                           style="width:100%;padding:10px;border-radius:6px;border:1px solid #ccc;">
+                </div>
+
+                <div>
+                    <label>Applied Date</label>
+                    <input type="date" th:field="*{appliedDate}"
+                           style="width:100%;padding:10px;border-radius:6px;border:1px solid #ccc;">
+                </div>
+
+                <div>
+                    <label>Status</label>
+                    <select th:field="*{status}"
+                            style="width:100%;padding:10px;border-radius:6px;border:1px solid #ccc;">
+                        <option value="Applied">Applied</option>
+                        <option value="Interview">Interview</option>
+                        <option value="Offer">Offer</option>
+                        <option value="Rejected">Rejected</option>
+                    </select>
+                </div>
+
+                <div>
+                    <label>Applied Via</label>
+                    <select th:field="*{appliedVia}"
+                            style="width:100%;padding:10px;border-radius:6px;border:1px solid #ccc;">
+                        <option value="LinkedIn">LinkedIn</option>
+                        <option value="Company Website">Company Website</option>
+                        <option value="Referral">Referral</option>
+                        <option value="Internshala">Internshala</option>
+                        <option value="Other">Other</option>
+                    </select>
+                </div>
+
+                <div>
+                    <label>Next Step</label>
+                    <input type="text" th:field="*{nextStep}"
+                           style="width:100%;padding:10px;border-radius:6px;border:1px solid #ccc;">
+                </div>
+
+                <div>
+                    <label>Company Website</label>
+                    <input type="text" th:field="*{companyWebsite}"
+                           style="width:100%;padding:10px;border-radius:6px;border:1px solid #ccc;">
+                </div>
+
+                <div>
+                    <label>Skills Required</label>
+                    <input type="text" th:field="*{skillsRequired}"
+                           style="width:100%;padding:10px;border-radius:6px;border:1px solid #ccc;">
+                </div>
+
+                <div>
+                    <label>Email Received?</label>
+                    <select th:field="*{emailReceived}"
+                            style="width:100%;padding:10px;border-radius:6px;border:1px solid #ccc;">
+                        <option value="true">Yes</option>
+                        <option value="false">No</option>
+                    </select>
+                </div>
+
+                <div>
+                    <label>Email Content</label>
+                    <textarea th:field="*{emailContent}"
+                              rows="3"
+                              style="width:100%;padding:10px;border-radius:6px;border:1px solid #ccc;"></textarea>
+                </div>
+
+            </div>
+
+            <div style="margin-top:25px;">
+                <label>Job Description</label>
+                <textarea th:field="*{jobDescription}"
+                          rows="5"
+                          style="width:100%;padding:10px;border-radius:6px;border:1px solid #ccc;"></textarea>
+            </div>
+
+            <div style="margin-top:30px;display:flex;justify-content:flex-end;gap:15px;">
+
+                <a th:href="@{/applications}"
+                   style="background:#6c757d;color:white;padding:8px 16px;
+                          border-radius:6px;text-decoration:none;">
+                    Cancel
+                </a>
+
+                <button type="submit"
+                        style="background:#1f3c88;color:white;
+                               padding:8px 18px;border:none;border-radius:6px;">
+                    Save Application
+                </button>
+
+            </div>
+
+        </form>
+
+    </div>
+
+</div>
+
+</body>
+</html>

@@ -1,0 +1,138 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+<head>
+    <title>Applications | JobTrackr</title>
+</head>
+
+<body style="margin:0;background:#f4f6f9;font-family:Segoe UI;">
+
+<!-- NAVBAR -->
+<div th:replace="~{fragments/navbar :: navbar}"></div>
+
+<div style="padding:40px 60px;">
+
+    <div style="display:flex;justify-content:space-between;align-items:center;">
+        <h2>All Applications</h2>
+
+        <input type="text"
+               placeholder="Search Company..."
+               onkeyup="searchTable()"
+               id="searchInput"
+               style="padding:8px 12px;width:250px;border-radius:6px;border:1px solid #ccc;">
+    </div>
+
+    <div style="background:white;margin-top:25px;padding:25px;border-radius:12px;
+                box-shadow:0 4px 12px rgba(0,0,0,0.06);overflow-x:auto;">
+
+        <table id="appTable" width="100%" style="border-collapse:collapse;">
+
+            <thead>
+            <tr style="background:#1f3c88;color:white;">
+                <th style="padding:10px;">Company</th>
+                <th>Role</th>
+                <th>Applied Date</th>
+                <th>Skills</th>
+                <th>Status</th>
+                <th>Next Step</th>
+                <th>Applied Via</th>
+                <th>Website</th>
+                <th>Email</th>
+                <th>Job Description</th>
+                <th>Actions</th>
+            </tr>
+            </thead>
+
+            <tbody>
+            <tr th:each="app : ${applications}" style="text-align:center;border-bottom:1px solid #eee;">
+
+                <td th:text="${app.companyName}" style="padding:10px;"></td>
+
+                <td th:text="${app.role}"></td>
+
+                <td th:text="${app.appliedDate}"></td>
+
+                <td th:text="${app.skillsRequired}"></td>
+
+                <!-- STATUS DROPDOWN -->
+                <td>
+                    <form th:action="@{/update-status}" method="post">
+                        <input type="hidden" name="id" th:value="${app.id}">
+                        <select name="status"
+                                onchange="this.form.submit()"
+                                style="padding:4px;border-radius:5px;">
+                            <option value="Applied" th:selected="${app.status=='Applied'}">Applied</option>
+                            <option value="Interview" th:selected="${app.status=='Interview'}">Interview</option>
+                            <option value="Offer" th:selected="${app.status=='Offer'}">Offer</option>
+                            <option value="Rejected" th:selected="${app.status=='Rejected'}">Rejected</option>
+                        </select>
+                    </form>
+                </td>
+
+                <td th:text="${app.nextStep}"></td>
+
+                <td th:text="${app.appliedVia}"></td>
+
+                <!-- WEBSITE BUTTON -->
+                <td>
+                    <a th:if="${app.companyWebsite != null}"
+                       th:href="${app.companyWebsite}"
+                       target="_blank"
+                       style="background:#007bff;color:white;padding:4px 10px;border-radius:6px;text-decoration:none;">
+                        Visit
+                    </a>
+                </td>
+
+                <!-- EMAIL VIEW BUTTON -->
+                <td>
+                    <button th:if="${app.emailContent != null}"
+                            onclick="alert([[${app.emailContent}]])"
+                            style="background:#17a2b8;color:white;border:none;padding:5px 10px;border-radius:6px;">
+                        View
+                    </button>
+                </td>
+
+                <!-- JOB DESCRIPTION VIEW -->
+                <td>
+                    <button th:if="${app.jobDescription != null}"
+                            onclick="alert([[${app.jobDescription}]])"
+                            style="background:#6c757d;color:white;border:none;padding:5px 10px;border-radius:6px;">
+                        View
+                    </button>
+                </td>
+
+                <!-- ACTION BUTTONS -->
+                <td>
+                    <a th:href="@{/edit/{id}(id=${app.id})}"
+                       style="background:#28a745;color:white;padding:5px 10px;border-radius:6px;text-decoration:none;">
+                        Edit
+                    </a>
+
+                    <a th:href="@{/delete/{id}(id=${app.id})}"
+                       style="background:#dc3545;color:white;padding:5px 10px;border-radius:6px;text-decoration:none;">
+                        Delete
+                    </a>
+                </td>
+
+            </tr>
+            </tbody>
+
+        </table>
+
+    </div>
+
+</div>
+
+<script>
+    function searchTable() {
+        let input = document.getElementById("searchInput").value.toLowerCase();
+        let rows = document.querySelectorAll("#appTable tbody tr");
+
+        rows.forEach(row => {
+            let company = row.cells[0].innerText.toLowerCase();
+            row.style.display = company.includes(input) ? "" : "none";
+        });
+    }
+</script>
+
+</body>
+</html>

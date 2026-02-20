@@ -1,0 +1,51 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+<body>
+
+<div th:fragment="navbar"
+     style="background:#1f3c88;
+            padding:14px 60px;
+            display:flex;
+            justify-content:space-between;
+            align-items:center;
+            color:white;">
+
+  <div style="font-weight:600;font-size:18px;">
+    🚀 JobTrackr
+  </div>
+
+  <div style="display:flex;gap:15px;">
+
+    <a th:href="@{/}"
+       style="background:white;color:#1f3c88;
+                  padding:6px 14px;
+                  border-radius:6px;
+                  text-decoration:none;
+                  font-size:14px;">
+      Dashboard
+    </a>
+
+    <a th:href="@{/applications}"
+       style="background:white;color:#1f3c88;
+                  padding:6px 14px;
+                  border-radius:6px;
+                  text-decoration:none;
+                  font-size:14px;">
+      Applications
+    </a>
+
+    <a th:href="@{/add}"
+       style="background:#ffc107;color:black;
+                  padding:6px 14px;
+                  border-radius:6px;
+                  text-decoration:none;
+                  font-size:14px;">
+      + Add Application
+    </a>
+
+  </div>
+
+</div>
+
+</body>
+</html>

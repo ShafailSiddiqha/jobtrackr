@@ -1,0 +1,143 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+<head>
+    <title>Dashboard | JobTrackr</title>
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+</head>
+
+<body style="margin:0;background:#f4f6f9;font-family:Segoe UI;">
+
+<div th:replace="~{fragments/navbar :: navbar}"></div>
+
+<div style="
+    max-width:1100px;
+    margin:40px auto;
+    padding:0 20px;
+">
+
+    <h2>Dashboard Overview</h2>
+
+    <!-- ANALYTICS CARDS -->
+    <div style="display:flex;gap:25px;margin-top:25px;">
+
+        <div style="background:white;padding:20px;border-radius:10px;width:200px;text-align:center;box-shadow:0 4px 10px rgba(0,0,0,0.05);">
+            <h4>Total</h4>
+            <h2 th:text="${total}"></h2>
+        </div>
+
+        <div style="background:white;padding:20px;border-radius:10px;width:200px;text-align:center;box-shadow:0 4px 10px rgba(0,0,0,0.05);">
+            <h4>Applied</h4>
+            <h2 th:text="${applied}"></h2>
+        </div>
+
+        <div style="background:white;padding:20px;border-radius:10px;width:200px;text-align:center;box-shadow:0 4px 10px rgba(0,0,0,0.05);">
+            <h4>Interview</h4>
+            <h2 th:text="${interview}"></h2>
+        </div>
+
+        <div style="background:white;padding:20px;border-radius:10px;width:200px;text-align:center;box-shadow:0 4px 10px rgba(0,0,0,0.05);">
+            <h4>Offer</h4>
+            <h2 th:text="${offer}"></h2>
+        </div>
+
+    </div>
+
+    <!-- CHART + RESUME -->
+    <div style="display:flex;gap:40px;margin-top:50px;">
+
+        <!-- STATUS CHART -->
+        <div style="background:white;padding:25px;border-radius:10px;width:500px;box-shadow:0 4px 10px rgba(0,0,0,0.05);">
+            <h4>Applications by Status</h4>
+            <canvas id="statusChart"></canvas>
+        </div>
+
+        <!-- RESUME MANAGER -->
+        <div style="
+    background:white;
+    padding:25px;
+    border-radius:12px;
+    box-shadow:0 4px 12px rgba(0,0,0,0.08);
+">
+
+            <h3>Manage Resumes</h3>
+
+            <!-- Upload -->
+            <form th:action="@{/upload-resume}" method="post" enctype="multipart/form-data"
+                  style="display:flex;gap:10px;margin-bottom:20px;">
+
+                <select name="category" required style="padding:6px;">
+                    <option value="">Select Category</option>
+                    <option>Internship</option>
+                    <option>Software Engineering</option>
+                    <option>Full Stack</option>
+                    <option>Backend</option>
+                    <option>Frontend</option>
+                    <option>AI/ML</option>
+                </select>
+
+                <input type="file" name="file" required>
+
+                <button type="submit"
+                        style="background:#1e3a8a;color:white;border:none;
+                       padding:6px 14px;border-radius:6px;">
+                    Upload
+                </button>
+            </form>
+
+            <!-- Resume List -->
+            <table style="width:100%;border-collapse:collapse;">
+                <thead style="background:#1e3a8a;color:white;">
+                <tr>
+                    <th style="padding:8px;text-align:left;">Category</th>
+                    <th style="padding:8px;text-align:left;">File</th>
+                    <th style="padding:8px;">Actions</th>
+                </tr>
+                </thead>
+                <tbody>
+                <tr th:each="resume : ${resumes}">
+                    <td th:text="${resume.category}" style="padding:8px;"></td>
+                    <td th:text="${resume.fileName}" style="padding:8px;"></td>
+                    <td style="padding:8px;text-align:center;">
+
+                        <a th:href="@{'/download/' + ${resume.id}}"
+                           style="background:#16a34a;color:white;padding:4px 8px;
+                          border-radius:5px;text-decoration:none;font-size:12px;">
+                            Download
+                        </a>
+
+                        <a th:href="@{'/delete-resume/' + ${resume.id}}"
+                           style="background:#dc2626;color:white;padding:4px 8px;
+                          border-radius:5px;text-decoration:none;font-size:12px;">
+                            Delete
+                        </a>
+
+                    </td>
+                </tr>
+                </tbody>
+            </table>
+
+        </div>
+    </div>
+
+</div>
+
+<script>
+    new Chart(document.getElementById("statusChart"), {
+        type: 'doughnut',
+        data: {
+            labels: ["Applied","Interview","Offer","Rejected"],
+            datasets: [{
+                data: [
+                    [[${applied}]],
+                    [[${interview}]],
+                    [[${offer}]],
+                    [[${rejected}]]
+                ],
+                backgroundColor: ["#007bff","#ffc107","#28a745","#dc3545"]
+            }]
+        }
+    });
+</script>
+
+</body>
+</html>
