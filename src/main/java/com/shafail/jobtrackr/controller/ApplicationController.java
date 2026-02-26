@@ -27,18 +27,34 @@ public class ApplicationController {
 
         List<Application> applications = repository.findAll();
 
+        long applied = applications.stream()
+                .filter(a -> "Applied".equalsIgnoreCase(a.getStatus()))
+                .count();
+
+        long shortlisted = applications.stream()
+                .filter(a -> "Shortlisted".equalsIgnoreCase(a.getStatus()))
+                .count();
+
+        long interview = applications.stream()
+                .filter(a -> "Interview".equalsIgnoreCase(a.getStatus()))
+                .count();
+
+        long offer = applications.stream()
+                .filter(a -> "Offer".equalsIgnoreCase(a.getStatus()))
+                .count();
+
+        long rejected = applications.stream()
+                .filter(a -> "Rejected".equalsIgnoreCase(a.getStatus()))
+                .count();
+
         model.addAttribute("total", applications.size());
+        model.addAttribute("applied", applied);
+        model.addAttribute("shortlisted", shortlisted);
+        model.addAttribute("interview", interview);
+        model.addAttribute("offer", offer);
+        model.addAttribute("rejected", rejected);
 
-        model.addAttribute("applied",
-                applications.stream().filter(a -> "Applied".equals(a.getStatus())).count());
-
-        model.addAttribute("interview",
-                applications.stream().filter(a -> "Interview".equals(a.getStatus())).count());
-
-        model.addAttribute("offer",
-                applications.stream().filter(a -> "Offer".equals(a.getStatus())).count());
-
-        // ✅ Resume list on dashboard
+        // Resume list
         model.addAttribute("resumes", resumeRepository.findAll());
 
         return "dashboard";
@@ -67,7 +83,9 @@ public class ApplicationController {
     @GetMapping("/edit/{id}")
     public String edit(@PathVariable Long id, Model model) {
 
-        Application app = repository.findById(id).orElseThrow();
+        Application app = repository.findById(id)
+                .orElseThrow(() -> new RuntimeException("Application not found"));
+
         model.addAttribute("application", app);
 
         return "add-application";
@@ -94,7 +112,9 @@ public class ApplicationController {
     public String updateStatus(@RequestParam Long id,
                                @RequestParam String status) {
 
-        Application app = repository.findById(id).orElseThrow();
+        Application app = repository.findById(id)
+                .orElseThrow(() -> new RuntimeException("Application not found"));
+
         app.setStatus(status);
         repository.save(app);
 

@@ -15,9 +15,9 @@
                 border-radius:14px;
                 box-shadow:0 6px 18px rgba(0,0,0,0.08);">
 
-        <h2 style="margin-bottom:25px;">
-            <span th:if="${application.id == null}">Add Application</span>
-            <span th:if="${application.id != null}">Edit Application</span>
+        <h2 style="margin-bottom:25px;color:#1f3c88;">
+            <span th:if="${application.id == null}">➕ Add Application</span>
+            <span th:if="${application.id != null}">✏️ Edit Application</span>
         </h2>
 
         <form th:action="@{/save}" th:object="${application}" method="post">
@@ -26,37 +26,43 @@
 
             <div style="display:grid;grid-template-columns:1fr 1fr;gap:25px;">
 
-                <!-- LEFT COLUMN -->
-
+                <!-- Company -->
                 <div>
                     <label>Company Name</label>
                     <input type="text" th:field="*{companyName}" required
+                           placeholder="e.g. Google"
                            style="width:100%;padding:10px;border-radius:6px;border:1px solid #ccc;">
                 </div>
 
+                <!-- Role -->
                 <div>
                     <label>Role</label>
                     <input type="text" th:field="*{role}" required
+                           placeholder="e.g. Backend Developer"
                            style="width:100%;padding:10px;border-radius:6px;border:1px solid #ccc;">
                 </div>
 
+                <!-- Date -->
                 <div>
                     <label>Applied Date</label>
                     <input type="date" th:field="*{appliedDate}"
                            style="width:100%;padding:10px;border-radius:6px;border:1px solid #ccc;">
                 </div>
 
+                <!-- Status -->
                 <div>
                     <label>Status</label>
                     <select th:field="*{status}"
                             style="width:100%;padding:10px;border-radius:6px;border:1px solid #ccc;">
                         <option value="Applied">Applied</option>
+                        <option value="Shortlisted">Shortlisted</option>
                         <option value="Interview">Interview</option>
                         <option value="Offer">Offer</option>
                         <option value="Rejected">Rejected</option>
                     </select>
                 </div>
 
+                <!-- Applied Via -->
                 <div>
                     <label>Applied Via</label>
                     <select th:field="*{appliedVia}"
@@ -69,24 +75,31 @@
                     </select>
                 </div>
 
+                <!-- Next Step -->
                 <div>
                     <label>Next Step</label>
                     <input type="text" th:field="*{nextStep}"
+                           placeholder="e.g. Online Test / HR Round"
                            style="width:100%;padding:10px;border-radius:6px;border:1px solid #ccc;">
                 </div>
 
+                <!-- Website -->
                 <div>
                     <label>Company Website</label>
                     <input type="text" th:field="*{companyWebsite}"
+                           placeholder="https://company.com"
                            style="width:100%;padding:10px;border-radius:6px;border:1px solid #ccc;">
                 </div>
 
+                <!-- Skills -->
                 <div>
                     <label>Skills Required</label>
                     <input type="text" th:field="*{skillsRequired}"
+                           placeholder="Java, Spring Boot, SQL"
                            style="width:100%;padding:10px;border-radius:6px;border:1px solid #ccc;">
                 </div>
 
+                <!-- Email -->
                 <div>
                     <label>Email Received?</label>
                     <select th:field="*{emailReceived}"
@@ -96,34 +109,40 @@
                     </select>
                 </div>
 
+                <!-- Notes -->
                 <div>
-                    <label>Email Content</label>
-                    <textarea th:field="*{emailContent}"
+                    <label>Notes (Your Thoughts)</label>
+                    <textarea th:field="*{notes}"
                               rows="3"
+                              placeholder="Important points, reminders..."
                               style="width:100%;padding:10px;border-radius:6px;border:1px solid #ccc;"></textarea>
                 </div>
 
             </div>
 
+            <!-- Job Description -->
             <div style="margin-top:25px;">
                 <label>Job Description</label>
                 <textarea th:field="*{jobDescription}"
                           rows="5"
+                          placeholder="Paste job description here..."
                           style="width:100%;padding:10px;border-radius:6px;border:1px solid #ccc;"></textarea>
             </div>
 
+            <!-- Buttons -->
             <div style="margin-top:30px;display:flex;justify-content:flex-end;gap:15px;">
 
                 <a th:href="@{/applications}"
-                   style="background:#6c757d;color:white;padding:8px 16px;
+                   style="background:#6c757d;color:white;padding:10px 18px;
                           border-radius:6px;text-decoration:none;">
                     Cancel
                 </a>
 
                 <button type="submit"
                         style="background:#1f3c88;color:white;
-                               padding:8px 18px;border:none;border-radius:6px;">
-                    Save Application
+                               padding:10px 20px;border:none;border-radius:6px;
+                               cursor:pointer;">
+                    💾 Save Application
                 </button>
 
             </div>

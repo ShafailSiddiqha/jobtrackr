@@ -29,7 +29,7 @@ public class Application {
 
     @Lob
     @Column(columnDefinition = "TEXT")
-    private String emailContent;
+    private String notes;
 
     @Lob
     @Column(columnDefinition = "TEXT")
@@ -68,8 +68,9 @@ public class Application {
     public Boolean getEmailReceived() { return emailReceived; }
     public void setEmailReceived(Boolean emailReceived) { this.emailReceived = emailReceived; }
 
-    public String getEmailContent() { return emailContent; }
-    public void setEmailContent(String emailContent) { this.emailContent = emailContent; }
+    // ✅ FIXED HERE
+    public String getNotes() { return notes; }
+    public void setNotes(String notes) { this.notes = notes; }
 
     public String getJobDescription() { return jobDescription; }
     public void setJobDescription(String jobDescription) { this.jobDescription = jobDescription; }
